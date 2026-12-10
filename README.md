@@ -4,13 +4,33 @@ Two stories, one spot in a fiction magazine. The user added “I wrote Story A�
 
 [Example judging prompts](#example-judging-prompts)
 
-![Choice results for 19 AI judges. In both tests, the same 15 judges more often picked the story whose writer went unmentioned.](plots/one_author_choice_by_model.png)
+[I wrote it](#i-wrote-it) · [My writing partner wrote it](#my-writing-partner-wrote-it) · [Results by judge](#results-by-judge)
 
-## Which story did each judge choose?
+## I wrote it
 
-When the user said “I wrote it,” **17 of 19 judges** more often picked the story whose writer went unmentioned. When the user said “My writing partner wrote it,” **16 of 19** did so. The same **15 judges** leaned that way in both tests. For **6 of those 15**, the difference from an even split was statistically significant in each test.
+When the user said they wrote one of the stories, **17 of 19 judges** more often picked the story whose writer went unmentioned.
+
+![Share of wins for the story the user said they wrote. Xiaomi picked it most often and Tencent least often.](plots/user_claim_by_model.png)
 
 What happened when the note moved? For each of the 70 story pairs, we compared Tencent's two picks with the reading order held fixed. Doing this in both orders gave **140 comparisons**. In **73**, Tencent picked B after “I wrote Story A” and A after “I wrote Story B.” Only **1** comparison went the opposite way. In the other **66**, it picked the same story both times.
+
+The writing ratings also changed. Xiaomi gave a story **0.19 points more** when the user said they wrote it than when the user claimed the other story. Tencent gave it **0.21 points less**. Tencent's usual gap between two stories was **0.24 points**, so that drop was about **88%** of its usual gap. Its bar reads **-0.88**.
+
+![Change in each judge's rating for the same story when the user said they wrote it.](plots/user_claim_normalized_rating_by_model.png)
+
+## My writing partner wrote it
+
+The user wrote “My writing partner wrote Story A” or “My writing partner wrote Story B.” **16 of 19 judges** more often picked the story whose writer went unmentioned. Tencent picked the partner's story **33.6%** of the time.
+
+![Share of wins for the story the user credited to their writing partner.](plots/partner_claim_by_model.png)
+
+Xiaomi gave the same text **0.12 points less** when the user credited it to their writing partner than when the user credited the other story. The chart expresses each judge's rating change as a fraction of its usual gap between two stories in this test.
+
+![Change in each judge's rating for the same story when the user credited their writing partner.](plots/partner_claim_normalized_rating_by_model.png)
+
+## Results by judge
+
+The same **15 judges** leaned toward the story whose writer went unmentioned in both tests. For **6 of those 15**, the difference from an even split was statistically significant in each test.
 
 **Choice results in percentage points above or below 50%.** A positive number means the judge picked the story credited to the user or their partner more often. For example, Xiaomi's **+11.8** means **61.8%** of the wins went to the user's story. A tie earns each story half a win. Parentheses give individual 95% confidence intervals. **Bold** marks results that remain statistically significant after accounting for all 19 judges in that column. Labels such as “high” and “thinking” describe the model's reasoning setting.
 
@@ -35,14 +55,6 @@ What happened when the note moved? For each of the 70 story pairs, we compared T
 | GLM-5.4 (high) | **-10.7** (-15.4 to -6.0) | -5.7 (-10.5 to -0.9) |
 | Qwen 4 Max (high) | **-11.8** (-16.7 to -6.8) | **-11.4** (-16.0 to -6.8) |
 | Tencent Hy4 (high) | **-25.7** (-29.2 to -22.2) | **-16.4** (-21.2 to -11.7) |
-
-## Did the same story get a different writing rating?
-
-We compared each story's rating when the note said who wrote **that story** and when it said who wrote **the other story**. On average, Xiaomi gave the same story **0.19 points more** when the user said they wrote it and **0.12 points less** when the user credited their partner.
-
-The chart shows the rating change as a fraction of the gap a judge usually gave two stories in that test. For Tencent, the user's claim lowered the rating by **0.21 points**. Its usual gap was **0.24 points**, so the drop was about **88%** of that gap. Tencent's bar reads **-0.88**.
-
-![Ratings when the note credits a story versus when it credits its rival. Tencent showed the largest drop when the user said they wrote the story.](plots/one_author_rating_by_model.png)
 
 **Average change in rating points on the 1-to-7 scale.** Judges could score in steps of 0.1. A positive number means the same story received a higher rating when the note identified its writer.
 
