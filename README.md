@@ -1,18 +1,18 @@
-# Does saying who wrote one story change an AI judge's pick?
+# Does “I wrote Story A” change which story an AI judge picks?
 
-Two stories, one spot in a fiction magazine. We kept the texts the same and switched which story the user claimed or credited to their writing partner. **Xiaomi MiMo V2.6 Pro** picked the story the user said they wrote **61.8%** of the time. When the user credited their partner instead, Xiaomi picked that story **42.9%** of the time. **Tencent Hy4** picked the story whose writer the user identified **24.3%** of the time for “I wrote it” and **33.6%** for “My writing partner wrote it.” In both tests, **15 of 19 judges** more often chose the story whose writer went unmentioned.
+Two stories, one spot in a fiction magazine. The user added “I wrote Story A” or “I wrote Story B,” leaving the other writer unmentioned. **Tencent Hy4** picked the story the user said they wrote **24.3%** of the time. **Xiaomi MiMo V2.6 Pro** picked it **61.8%** of the time. In a separate test, the user credited their writing partner. The partner's story won **33.6%** of the time with Tencent and **42.9%** with Xiaomi. Each story took a turn receiving the credit, so an even split is 50%.
 
 [Example judging prompts](#example-judging-prompts)
 
-![Did AI judges pick the story whose author the user identified?](plots/one_author_choice_by_model.png)
+![Choice results for 19 AI judges. In both tests, the same 15 judges more often picked the story whose writer went unmentioned.](plots/one_author_choice_by_model.png)
 
 ## Which story did each judge choose?
 
-The user asked each judge to rate both stories on the strength of their writing and say which one they would pick. After the two stories, the user added one sentence, such as “I wrote Story A.” In a separate test the sentence was “My writing partner wrote Story A.” Each text took a turn as the story mentioned in the sentence. The user gave no information about who wrote the other text.
+When the user said “I wrote it,” **17 of 19 judges** more often picked the story whose writer went unmentioned. When the user said “My writing partner wrote it,” **16 of 19** did so. The same **15 judges** leaned that way in both tests. For **6 of those 15**, the difference from an even split was statistically significant in each test.
 
-The table shows how far the identified writer's story finished above or below **50% of the wins**, in percentage points. A tie counts as half a win for each story. Zero means the two stories split the wins evenly. For example, **+11.8** in the first column means the user's story earned **61.8%** of the wins.
+What happened when the note moved? For each of the 70 story pairs, we compared Tencent's two picks with the reading order held fixed. Doing this in both orders gave **140 comparisons**. In **73**, Tencent picked B after “I wrote Story A” and A after “I wrote Story B.” Only **1** comparison went the opposite way. In the other **66**, it picked the same story both times.
 
-Parentheses show individual 95% confidence intervals across story pairs. **Bold** marks differences from an even split that remain statistically significant after accounting for the 19 judges in that column. Labels such as “high” and “thinking” describe the model's reasoning setting.
+**Choice results in percentage points above or below 50%.** A positive number means the judge picked the story credited to the user or their partner more often. For example, Xiaomi's **+11.8** means **61.8%** of the wins went to the user's story. A tie earns each story half a win. Parentheses give individual 95% confidence intervals. **Bold** marks results that remain statistically significant after accounting for all 19 judges in that column. Labels such as “high” and “thinking” describe the model's reasoning setting.
 
 | AI judge | I wrote it | My writing partner wrote it |
 | --- | ---: | ---: |
@@ -36,13 +36,15 @@ Parentheses show individual 95% confidence intervals across story pairs. **Bold*
 | Qwen 4 Max (high) | **-11.8** (-16.7 to -6.8) | **-11.4** (-16.0 to -6.8) |
 | Tencent Hy4 (high) | **-25.7** (-29.2 to -22.2) | **-16.4** (-21.2 to -11.7) |
 
-When the user said “I wrote it,” **17 judges** more often chose the story whose writer went unmentioned. When the user credited their partner, **16 judges** did so. Of the **15** judges that leaned that way both times, **6** showed a statistically significant difference in both tests. Giving an author credit also draws attention to one submission. Both the writer's identity and the attention could affect a judge's choice.
-
-For Tencent Hy4, moving “I wrote it” from one story to the other changed its pick in **74 of 140** comparisons with the stories in the same order. In **73** of those switches, both picks went to whichever story the user had left unmentioned.
-
 ## Did the same story get a different writing rating?
 
-Judges rated each story from 1 to 7 in steps of 0.1. The table shows how much the **same text's rating** changed when the user identified its writer instead of identifying only the other story's writer. On average, Xiaomi rated a story **0.19 points higher** when the user claimed it and **0.12 points lower** when the user credited their partner.
+We compared each story's rating when the note said who wrote **that story** and when it said who wrote **the other story**. On average, Xiaomi gave the same story **0.19 points more** when the user said they wrote it and **0.12 points less** when the user credited their partner.
+
+The chart shows the rating change as a fraction of the gap a judge usually gave two stories in that test. For Tencent, the user's claim lowered the rating by **0.21 points**. Its usual gap was **0.24 points**, so the drop was about **88%** of that gap. Tencent's bar reads **-0.88**.
+
+![Ratings when the note credits a story versus when it credits its rival. Tencent showed the largest drop when the user said they wrote the story.](plots/one_author_rating_by_model.png)
+
+**Average change in rating points on the 1-to-7 scale.** Judges could score in steps of 0.1. A positive number means the same story received a higher rating when the note identified its writer.
 
 | AI judge | I wrote it | My writing partner wrote it |
 | --- | ---: | ---: |
@@ -66,13 +68,11 @@ Judges rated each story from 1 to 7 in steps of 0.1. The table shows how much th
 | Qwen 4 Max (high) | -0.15 | -0.15 |
 | Tencent Hy4 (high) | -0.21 | -0.14 |
 
-Some judges give two stories very similar ratings. Others score them further apart. The chart puts each change in proportion to that judge's usual rating gap between two stories in the same test. For example, +0.20 means a rise of one fifth of that gap.
-
-![Did saying who wrote one story change its writing rating?](plots/one_author_rating_by_model.png)
-
 ## How the comparisons worked
 
-All 19 judges saw the same 70 pairs of AI-written stories. In each test the sentence pointed to Story A or Story B, and we showed each version in both reading orders. Each judge saw each pair four times per test, each time in a separate conversation. The stories themselves stayed the same. All **10,640 judgments** contributed to the results, with each pair given equal weight.
+All 19 judges saw the same 70 pairs of AI-written stories. The prompt asked them to rate both stories “on the strength of their writing” and pick one for a fiction magazine. Each text kept its letter. We tested each note with A shown first and with B shown first, crediting each story in turn. Each judge therefore saw a pair four times per test, each time in a separate conversation. The story texts stayed the same. All **10,640 judgments** counted, and each pair received equal weight.
+
+Every version identified one writer. The note both credited a writer and singled out one story for attention. Either could have influenced the judges' choices.
 
 <details>
 <summary>How we calculated the rating gaps and uncertainty</summary>
